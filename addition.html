@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Addition</title>
+    <style>
+      /* Reset defaults */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #0691c4, #053c4c);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      /* Main container */
+      .container {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        width: 400px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .container:hover {
+        transform: translateY(-5px);
+      }
+
+      /* Title */
+      .container h2 {
+        font-size: 1.7rem;
+        color: #333;
+        margin-bottom: 2rem;
+      }
+
+      /* Input boxes */
+      .input-boxs {
+        margin-bottom: 1.3rem;
+        text-align: left;
+      }
+
+      .input-boxs label {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+        font-weight: 500;
+        color: #333;
+      }
+
+      .input-boxs input {
+        width: 100%;
+        padding: 0.6rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .input-boxs input:focus {
+        border-color: #0691c4;
+      }
+
+      /* Button */
+      .add-btn {
+        width: 100%;
+        padding: 0.8rem;
+        background: linear-gradient(135deg, #0691c4, #053c4c);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 0.5rem;
+        transition: background 0.3s ease;
+      }
+
+      .add-btn:hover {
+        background: linear-gradient(135deg, #053c4c, #0691c4);
+      }
+
+      /* Result */
+      .result-container {
+        margin-top: 1.5rem;
+        background: #e8edf1;
+        padding: 1rem;
+        border-radius: 10px;
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #333;
+        min-height: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Addition Calculator</h2>
+
+      <div class="input-boxs">
+        <label for="first-number">First Number</label>
+        <input type="number" id="first-number" placeholder="First number" />
+      </div>
+      <div class="input-boxs">
+        <label for="second-number">Second Number</label>
+        <input type="number" id="second-number" placeholder="Second number" />
+      </div>
+      <button class="add-btn">Add</button>
+
+      <div class="result-container"></div>
+    </div>
+  </body>
+</html>
+
+<script>
+  const addBtn = document.querySelector(".add-btn");
+
+  function addCalc() {
+    const inputOne = document.getElementById("first-number").value;
+    const inputTwo = document.getElementById("second-number").value;
+    const result = document.querySelector(".result-container");
+    if (inputOne === "" || inputTwo === "") {
+      alert("please enter a number both");
+      return;
+    }
+    const num1 = parseFloat(inputOne);
+    const num2 = parseFloat(inputTwo);
+    if (isNaN(num1) || isNaN(num2)) {
+      alert("enter a valid number");
+      return;
+    }
+    const resultValue = num1 + num2;
+    result.textContent = resultValue;
+  }
+  addBtn.addEventListener("click", addCalc);
+</script>
